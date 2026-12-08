@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La Rica Vicky · Lima chicha × Irish colours</title>
+<meta name="description" content="Lima chicha street style on black Peruvian pima. First drop before St Patrick's Day.">
+<style>
+  :root{
+    --black:#0a0a0a; --ink:#141414; --green:#39ff14; --orange:#ff7a00;
+    --pink:#ff2e93; --yellow:#ffe600; --white:#f5f5f5; --grey:#8a8a8a;
+    --display:"Impact","Haettenschweiler","Arial Narrow Bold","Franklin Gothic Heavy",sans-serif;
+    --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--black)}
+  body{background:var(--black);color:var(--white);font-family:var(--body);line-height:1.5;
+       max-width:560px;margin:0 auto;padding-bottom:96px;overflow-x:hidden}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+
+  /* Afiche: franja que corre */
+  .ticker{background:var(--yellow);color:var(--black);font-family:var(--display);
+          font-size:15px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;
+          border-bottom:3px solid var(--pink)}
+  .ticker span{display:inline-block;padding:6px 0;animation:run 22s linear infinite}
+  @keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker span{animation:none}}
+
+  header{position:sticky;top:0;z-index:5;background:var(--black);display:flex;
+         align-items:center;justify-content:space-between;padding:12px 16px;
+         border-bottom:2px solid var(--green)}
+  .logo svg{display:block;height:44px;width:auto}
+  .bag{width:36px;height:36px;border:2px solid var(--orange);border-radius:50%;
+       display:grid;place-items:center;color:var(--orange);font-weight:800}
+
+  /* Letras chicha: relleno, contorno y sombra en capas */
+  .chicha{font-family:var(--display);text-transform:uppercase;line-height:.92;
+          color:var(--yellow);-webkit-text-stroke:2px var(--black);
+          text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--green),9px 9px 0 rgba(255,122,0,.9)}
+
+  .hero{position:relative;padding:28px 16px 24px;text-align:center;overflow:hidden}
+  .hero .kicker{display:inline-block;background:var(--pink);color:var(--black);
+                font-weight:900;font-size:13px;letter-spacing:.08em;padding:4px 10px;
+                transform:rotate(-2deg);margin-bottom:14px}
+  .hero h1{font-size:clamp(44px,13vw,72px);margin-bottom:18px}
+  .hero h1 .x{color:var(--green);display:block;font-size:.6em;text-shadow:3px 3px 0 var(--orange)}
+  .hero p.sub{font-size:17px;color:var(--white);max-width:30ch;margin:0 auto 18px}
+  .hero .art{margin:6px auto 18px;max-width:340px}
+  .cta{display:inline-block;background:var(--green);color:var(--black);font-weight:900;
+       font-size:18px;padding:14px 28px;border:3px solid var(--black);
+       box-shadow:5px 5px 0 var(--orange);text-decoration:none;letter-spacing:.04em}
+  .cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--orange)}
+  .badge{margin:18px 16px 0;padding:10px 12px;border:1.5px dashed var(--grey);
+         color:#cfcfcf;font-size:13px;text-align:center}
+
+  .orn{position:absolute;opacity:.95;pointer-events:none}
+
+  section{padding:32px 16px}
+  h2{font-size:clamp(32px,9vw,44px);margin-bottom:18px;text-align:center}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:var(--ink);border:2px solid #262626;padding:10px;display:flex;
+        flex-direction:column;gap:8px}
+  .card .img{background:radial-gradient(circle at 50% 40%,#1d1d1d,#0f0f0f);aspect-ratio:1/1;
+             display:grid;place-items:center}
+  .card h3{font-size:15px;line-height:1.2}
+  .card .es{color:var(--grey);font-size:12px}
+  .card .price{font-family:var(--display);font-size:22px;color:var(--orange)}
+  .buy{background:var(--green);color:var(--black);border:0;font-weight:900;padding:10px 6px;
+       box-shadow:3px 3px 0 var(--pink);font-size:15px}
+
+  .story{margin:8px 16px;padding:22px 18px;border:3px solid var(--orange);
+         box-shadow:6px 6px 0 var(--green);background:var(--ink)}
+  .story h2{text-align:left;font-size:30px}
+  .story p{margin-bottom:12px}
+  .story .sign{font-family:var(--display);color:var(--pink);font-size:22px}
+
+  .dict{display:grid;gap:8px}
+  .dict div{display:flex;justify-content:space-between;align-items:baseline;
+            border-bottom:2px dotted #333;padding:8px 2px;font-size:16px}
+  .dict b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--yellow)}
+  .dict i{font-style:normal;color:var(--green);font-weight:800}
+
+  .pima{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;font-size:13px}
+  .pima div{border:2px solid #262626;padding:12px 6px}
+  .pima strong{display:block;font-family:var(--display);font-weight:400;font-size:20px;color:var(--orange)}
+
+  footer{padding:28px 16px;text-align:center;color:var(--grey);font-size:13px;border-top:2px solid var(--pink)}
+  footer nav{display:flex;gap:18px;justify-content:center;margin-bottom:8px}
+
+  /* Modal de la puerta falsa */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;z-index:20;
+         align-items:flex-end;justify-content:center}
+  .modal.open{display:flex}
+  .sheet{background:var(--black);border-top:4px solid var(--green);width:100%;max-width:560px;
+         max-height:92vh;overflow:auto;padding:22px 18px 28px}
+  .sheet h2{font-size:34px;text-align:left;margin-bottom:8px}
+  .sheet .lead{margin-bottom:18px}
+  .q{margin:16px 0;border:0}
+  .q legend{font-weight:800;margin-bottom:8px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opts label{border:2px solid #333;padding:8px 12px;cursor:pointer}
+  .opts input{position:absolute;opacity:0}
+  .opts input:checked+span{color:var(--black)}
+  .opts label:has(input:checked){background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+  .opts input:focus-visible+span{outline:2px solid var(--green);outline-offset:4px}
+  .field{display:block;margin:16px 0 8px}
+  .field input{width:100%;padding:12px;background:var(--ink);border:2px solid #333;color:var(--white);font-size:16px}
+  .consent{display:flex;gap:10px;font-size:13px;color:#cfcfcf;margin:10px 0 16px}
+  .consent input{margin-top:3px;flex:none;width:18px;height:18px}
+  .send{width:100%;background:var(--orange);color:var(--black);border:0;font-weight:900;font-size:18px;padding:14px}
+  .send:disabled{opacity:.4;cursor:not-allowed}
+  .close{background:none;border:0;color:var(--grey);float:right;font-size:28px;line-height:1}
+  .thanks{display:none;text-align:center;padding:24px 0}
+  .thanks.show{display:block}
+
+  /* Versión A (control): tienda premium genérica, sin chicha, sin Perú, sin Irlanda */
+  html[data-variant="a"] .ticker,
+  html[data-variant="a"] .orn{display:none}
+  html[data-variant="a"] .chicha{color:var(--white);-webkit-text-stroke:0;text-shadow:none;
+                                 font-family:var(--body);font-weight:800;letter-spacing:-.01em}
+  html[data-variant="a"] .hero h1 .x{color:var(--grey);text-shadow:none}
+  html[data-variant="a"] .hero .kicker{background:var(--white);transform:none}
+
+  /* Cookies */
+  .cookies{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);
+           border-top:2px solid var(--yellow);padding:12px 16px;display:none}
+  .cookies.show{display:block}
+  .cookies .in{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .cookies p{flex:1 1 220px;font-size:13px}
+  .cookies button{flex:1 1 100px;padding:10px;border:2px solid var(--white);background:transparent;
+                  color:var(--white);font-weight:800}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><span>
+  ★ STRAIGHT OUTTA LA VICTORIA ★ SLÁINTE, CAUSA ★ FIRST DROP BEFORE ST PATRICK'S DAY ★ LLUEVE, PE ★ GRAND, CAUSA ★
+  ★ STRAIGHT OUTTA LA VICTORIA ★ SLÁINTE, CAUSA ★ FIRST DROP BEFORE ST PATRICK'S DAY ★ LLUEVE, PE ★ GRAND, CAUSA ★
+</span></div>
+
+<header>
+  <a class="logo" href="#" aria-label="La Rica Vicky home">
+    <svg viewBox="0 0 260 60" role="img" aria-label="La Rica Vicky">
+      <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#39ff14"/><stop offset="1" stop-color="#ff7a00"/></linearGradient></defs>
+      <text x="6" y="44" font-family="Impact, Arial Black, sans-serif" font-size="40" font-style="italic"
+            fill="#ff2e93" transform="translate(3,3)">La Rica Vicky</text>
+      <text x="6" y="44" font-family="Impact, Arial Black, sans-serif" font-size="40" font-style="italic"
+            fill="url(#lg)" stroke="#0a0a0a" stroke-width="1.5">La Rica Vicky</text>
+    </svg>
+  </a>
+  <div class="bag" aria-hidden="true">0</div>
+</header>
+
+<main>
+  <section class="hero">
+    <svg class="orn" style="left:8px;top:18px" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.9 7.1H22l-5.8 4.4 2.2 7.2L12 15.4 5.6 19.7l2.2-7.2L2 8.1h7.1z" fill="#ffe600"/></svg>
+    <svg class="orn" style="right:10px;top:70px" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" data-shamrock></svg>
+    <svg class="orn" style="left:14px;top:240px" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true" data-shamrock></svg>
+
+    <span class="kicker" data-copy="kicker"></span>
+    <h1 class="chicha" data-copy="h1"></h1>
+    <p class="sub" data-copy="sub"></p>
+    <div class="art" data-hero></div>
+    <a class="cta" href="#shop">Shop the drop</a>
+  </section>
+
+  <p class="badge" data-copy="badge"></p>
+
+  <section id="shop">
+    <h2 class="chicha" data-copy="shopTitle"></h2>
+    <div class="grid" data-grid></div>
+  </section>
+
+  <div class="story" data-variant-only="b">
+    <h2 class="chicha">From La Victoria to Dublin</h2>
+    <p>I grew up in La Victoria, Lima, right by Gamarra, the city's huge garment market. I sold clothes on those streets.</p>
+    <p>Almost ten years ago I moved to Dublin. Chicha is the poster art of my barrio: neon letters on black, painted for concerts and parties. Your flag has the same green and orange. So I put the two together.</p>
+    <p class="sign">Carlo</p>
+  </div>
+
+  <section data-variant-only="b">
+    <h2 class="chicha">Speak barrio</h2>
+    <div class="dict">
+      <div><b>Bacán</b><span>means</span><i>Deadly</i></div>
+      <div><b>Jato</b><span>means</span><i>Gaff</i></div>
+      <div><b>Causa</b><span>means</span><i>Mate</i></div>
+      <div><b>Llueve, pe</b><span>means</span><i>Grand soft day</i></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="chicha">Why pima</h2>
+    <div class="pima">
+      <div><strong>34&nbsp;mm+</strong>extra-long staple cotton fibre</div>
+      <div data-variant-only="b"><strong>Peru</strong>where the cotton is grown</div>
+      <div data-variant-only="a"><strong>180 g</strong>midweight jersey</div>
+      <div><strong>10 washes</strong>our test, results on Instagram</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav><a href="#" aria-label="Instagram">Instagram</a><a href="privacy.html">Privacy</a><a href="#" data-contact>Contact</a></nav>
+  <p>© La Rica Vicky · Dublin</p>
+</footer>
+
+<!-- Puerta falsa -->
+<div class="modal" id="door" role="dialog" aria-modal="true" aria-labelledby="doorTitle">
+  <div class="sheet">
+    <button class="close" type="button" aria-label="Close" data-close>×</button>
+    <div data-form>
+      <h2 class="chicha" id="doorTitle">Not yet, causa</h2>
+      <p class="lead">This piece isn't on sale yet. The first drop lands before St Patrick's Day. Two quick questions and we'll tell you when it's out. Nothing is charged.</p>
+      <form id="doorForm" novalidate>
+        <fieldset class="q">
+          <legend>Would you buy <span data-product-name>this</span> at €35?</legend>
+          <div class="opts">
+            <label><input type="radio" name="wouldBuy" value="yes" required><span>Yes</span></label>
+            <label><input type="radio" name="wouldBuy" value="no"><span>No</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="q">
+          <legend>What would make you hesitate?</legend>
+          <div class="opts">
+            <label><input type="radio" name="hesitate" value="price"><span>Price</span></label>
+            <label><input type="radio" name="hesitate" value="size"><span>Size / fit</span></label>
+            <label><input type="radio" name="hesitate" value="see_in_person"><span>I'd want to see it first</span></label>
+            <label><input type="radio" name="hesitate" value="nothing"><span>Nothing</span></label>
+          </div>
+        </fieldset>
+        <label class="field">Email for the launch (optional)
+          <input type="email" name="email" autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consent">
+          <span>Email me once when La Rica Vicky launches. You can unsubscribe any time. See our <a href="privacy.html">privacy notice</a>.</span>
+        </label>
+        <button class="send" type="submit" disabled>Send</button>
+      </form>
+    </div>
+    <div class="thanks" data-thanks>
+      <h2 class="chicha" style="text-align:center">Sláinte, causa!</h2>
+      <p>Thanks. You're helping decide what we make.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cookies" id="cookies" role="region" aria-label="Cookie choice">
+  <div class="in">
+    <p>We'd like to use cookies to measure interest in the drop (Meta pixel). Nothing loads unless you accept.</p>
+    <button type="button" data-cookie="reject">Reject</button>
+    <button type="button" data-cookie="accept">Accept</button>
+  </div>
+</div>
+
+<script>
+/* ===== Configuración ===== */
+const CONFIG = {
+  ENDPOINT: null,        // URL del backend de formularios. null = solo se guarda en este navegador (pruebas)
+  META_PIXEL_ID: null,   // ID del píxel de Meta. Carga solo con consentimiento
+  PRICE: 35
+};
+
+/* ===== Variante A/B =====
+   ?v=a o ?v=b la fuerza (para revisar). Sin parámetro: al azar.
+   Solo se guarda en el navegador si el visitante acepta cookies. */
+const params = new URLSearchParams(location.search);
+let variant = params.get("v");
+if (!["a","b"].includes(variant)) {
+  variant = localStorage.getItem("lrv_consent") === "accept" && localStorage.getItem("lrv_variant")
+    || (Math.random() < 0.5 ? "a" : "b");
+}
+document.documentElement.dataset.variant = variant;
+
+const COPY = {
+  a: {
+    kicker: "NEW · BLACK PIMA ESSENTIALS",
+    h1: "Premium<span class='x'>Pima Tee</span>",
+    sub: "Soft extra-long staple cotton. Black tees and hoodies. €35.",
+    badge: "Product preview. First drop before St Patrick's Day.",
+    shopTitle: "The drop"
+  },
+  b: {
+    kicker: "¡LLEGÓ A DUBLÍN!",
+    h1: "Lima chicha<span class='x'>× Irish colours</span>",
+    sub: "The poster art of La Victoria, Lima, in your green and orange. On black Peruvian pima.",
+    badge: "AI design preview · Final designs by Lima chicha artists",
+    shopTitle: "The drop"
+  }
+};
+document.querySelectorAll("[data-copy]").forEach(el => { el.innerHTML = COPY[variant][el.dataset.copy]; });
+document.querySelectorAll("[data-variant-only]").forEach(el => {
+  if (el.dataset.variantOnly !== variant) el.remove();
+});
+
+/* ===== Arte (SVG originales) ===== */
+const C = {g:"#39ff14", o:"#ff7a00", p:"#ff2e93", y:"#ffe600"};
+const shamrock = (fill) => `<g fill="${fill}"><circle cx="14" cy="14" r="8"/><circle cx="26" cy="14" r="8"/><circle cx="20" cy="24" r="8"/><rect x="18.5" y="24" width="3" height="14" rx="1.5"/></g>`;
+document.querySelectorAll("[data-shamrock]").forEach((el,i) => el.innerHTML = shamrock(i % 2 ? C.o : C.g));
+
+const star = (x,y,r,fill) => {
+  let pts = [];
+  for (let i=0;i<10;i++){ const a = Math.PI/5*i - Math.PI/2, rr = i%2 ? r*.45 : r; pts.push((x+rr*Math.cos(a)).toFixed(1)+","+(y+rr*Math.sin(a)).toFixed(1)); }
+  return `<polygon points="${pts.join(" ")}" fill="${fill}"/>`;
+};
+const TEE = "M60 20 L85 10 Q100 22 115 10 L140 20 L170 50 L148 70 L140 62 L140 185 L60 185 L60 62 L52 70 L30 50 Z";
+const HOODIE = "M62 34 Q70 6 100 6 Q130 6 138 34 L170 56 L160 182 L142 182 L140 92 L140 188 L60 188 L60 92 L58 182 L40 182 L30 56 Z";
+
+function chichaGraphic(lines, colors, extra=""){
+  const size = lines.length > 2 ? 17 : 22;
+  const txt = lines.map((t,i) => {
+    const y = 104 + (i - (lines.length-1)/2) * (size + 4);
+    const c = colors[i % colors.length];
+    return `<text x="100" y="${y+2}" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="${size}" fill="${C.p}">${t}</text>
+            <text x="100" y="${y}" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="${size}" fill="${c}" stroke="#0a0a0a" stroke-width=".8">${t}</text>`;
+  }).join("");
+  return extra + txt;
+}
+
+function garment(kind, graphic){
+  const path = kind === "hoodie" ? HOODIE : TEE;
+  return `<svg viewBox="0 0 200 200" width="100%" role="img" aria-label="${kind}">
+    <path d="${path}" fill="#050505" stroke="#2c2c2c" stroke-width="2"/>
+    ${kind === "hoodie" ? '<path d="M82 34 Q100 52 118 34" fill="none" stroke="#2c2c2c" stroke-width="2"/>' : ""}
+    ${graphic}
+  </svg>`;
+}
+
+const PRODUCTS = [
+  { id:"bacan-tee", kind:"tee", name:"Bacán Tee", es:"bacán = deadly",
+    art:() => chichaGraphic(["BACÁN","= DEADLY"], [C.y, C.g], star(70,72,7,C.o)+star(130,72,7,C.g)) },
+  { id:"jato-hoodie", kind:"hoodie", name:"Jato Hoodie", es:"jato = gaff",
+    art:() => chichaGraphic(["MI JATO","YOUR GAFF"], [C.g, C.o], `<g transform="translate(86,118) scale(.7)">${shamrock(C.g)}</g>`) },
+  { id:"slainte-tee", kind:"tee", name:"Sláinte Causa Tee", es:"causa = mate",
+    art:() => chichaGraphic(["SLÁINTE","CAUSA"], [C.o, C.y], star(100,58,8,C.p)) },
+  { id:"llueve-hoodie", kind:"hoodie", name:"Llueve, Pe Hoodie", es:"it's raining, pe",
+    art:() => chichaGraphic(["LLUEVE,","PE"], [C.y, C.g], [70,90,110,130].map((x,i)=>`<rect x="${x}" y="${128+(i%2)*6}" width="3" height="12" rx="1.5" fill="${i%2?C.o:C.g}"/>`).join("")) },
+  { id:"craic-tee", kind:"tee", name:"Craic Chicha Tee", es:"craic + chicha",
+    art:() => chichaGraphic(["CRAIC","CHICHA"], [C.g, C.p], star(68,130,6,C.y)+star(132,130,6,C.o)) },
+  { id:"sol-hoodie", kind:"hoodie", name:"Sol de Lima Hoodie", es:"Lima sun, Dublin rain",
+    art:() => `<circle cx="100" cy="92" r="20" fill="${C.o}"/>` +
+      Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${100+26*Math.cos(a)}" y1="${92+26*Math.sin(a)}" x2="${100+36*Math.cos(a)}" y2="${92+36*Math.sin(a)}" stroke="${i%2?C.y:C.g}" stroke-width="4" stroke-linecap="round"/>`}).join("") +
+      `<text x="100" y="150" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="16" fill="${C.g}">SOL DE LIMA</text>` }
+];
+const PLAIN = { tee:"Essential Pima Tee", hoodie:"Essential Pima Hoodie" };
+
+const grid = document.querySelector("[data-grid]");
+PRODUCTS.forEach(p => {
+  const isB = variant === "b";
+  const name = isB ? p.name : `${PLAIN[p.kind]} · Black`;
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `<div class="img">${garment(p.kind, isB ? p.art() : "")}</div>
+    <h3>${name}</h3>${isB ? `<span class="es">${p.es}</span>` : `<span class="es">100% pima cotton</span>`}
+    <span class="price">€${CONFIG.PRICE}</span>
+    <button class="buy" type="button" data-buy="${p.id}" data-name="${name}">Buy €${CONFIG.PRICE}</button>`;
+  grid.appendChild(card);
+});
+document.querySelector("[data-hero]").innerHTML =
+  garment("hoodie", variant === "b" ? PRODUCTS[5].art() : "");
+
+/* ===== Registro de eventos ===== */
+function track(type, data={}){
+  const ev = { type, variant, product: data.product || null, ts: new Date().toISOString(), ...data };
+  const log = JSON.parse(sessionStorage.getItem("lrv_events") || "[]"); log.push(ev);
+  sessionStorage.setItem("lrv_events", JSON.stringify(log));
+  if (CONFIG.ENDPOINT) {
+    fetch(CONFIG.ENDPOINT, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(ev), keepalive:true }).catch(()=>{});
+  }
+  if (window.fbq && localStorage.getItem("lrv_consent") === "accept") {
+    if (type === "buy_click") fbq("track","AddToCart",{ content_ids:[ev.product], value:CONFIG.PRICE, currency:"EUR" });
+    if (type === "lead") fbq("track","Lead");
+  }
+  console.log("[LRV]", ev);
+}
+track("view");
+
+/* ===== Puerta falsa ===== */
+const door = document.getElementById("door");
+const form = document.getElementById("doorForm");
+let currentProduct = null;
+grid.addEventListener("click", e => {
+  const b = e.target.closest("[data-buy]"); if (!b) return;
+  currentProduct = b.dataset.buy;
+  door.querySelector("[data-product-name]").textContent = b.dataset.name;
+  track("buy_click", { product: currentProduct });
+  form.reset(); form.querySelector(".send").disabled = true;
+  door.querySelector("[data-form]").style.display = "";
+  door.querySelector("[data-thanks]").classList.remove("show");
+  door.classList.add("open");
+  door.querySelector(".close").focus();
+});
+const closeDoor = () => door.classList.remove("open");
+door.addEventListener("click", e => { if (e.target === door || e.target.closest("[data-close]")) closeDoor(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDoor(); });
+
+form.addEventListener("change", () => {
+  const f = new FormData(form);
+  const emailOk = !f.get("email") || (form.email.checkValidity() && f.get("consent"));
+  form.querySelector(".send").disabled = !(f.get("wouldBuy") && emailOk);
+});
+form.addEventListener("input", () => form.dispatchEvent(new Event("change")));
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(form);
+  track("answer", { product: currentProduct, wouldBuy: f.get("wouldBuy"), hesitate: f.get("hesitate") || null });
+  if (f.get("email") && f.get("consent")) {
+    track("lead", { product: currentProduct, email: f.get("email"), consent: true, consentText: "Email me once when La Rica Vicky launches." });
+  }
+  door.querySelector("[data-form]").style.display = "none";
+  door.querySelector("[data-thanks]").classList.add("show");
+});
+
+/* ===== Cookies: el píxel carga solo con "Accept" ===== */
+const bar = document.getElementById("cookies");
+function loadPixel(){
+  if (!CONFIG.META_PIXEL_ID || window.fbq) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", CONFIG.META_PIXEL_ID); fbq("track","PageView");
+}
+const consent = localStorage.getItem("lrv_consent");
+if (!consent) bar.classList.add("show");
+if (consent === "accept") { localStorage.setItem("lrv_variant", variant); loadPixel(); }
+bar.addEventListener("click", e => {
+  const c = e.target.dataset.cookie; if (!c) return;
+  if (c === "accept") { localStorage.setItem("lrv_consent","accept"); localStorage.setItem("lrv_variant", variant); loadPixel(); }
+  else { localStorage.setItem("lrv_consent","reject"); }
+  track("cookie_choice", { choice: c });
+  bar.classList.remove("show");
+});
+</script>
+</body>
+</html>
