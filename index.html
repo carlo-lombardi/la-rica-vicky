@@ -42,7 +42,7 @@
            letter-spacing:-.03em;text-transform:uppercase;margin-bottom:12px}
   .hero h1 em{font-style:normal;color:var(--green)}
   .hero p{font-size:17px;color:#cfcfcf;max-width:32ch;margin-bottom:18px}
-  .frame{border:2px solid var(--line);background:radial-gradient(circle at 50% 42%,#1c1c1c,#090909 70%);
+  .frame{border:2px solid var(--line);background:radial-gradient(circle at 50% 45%,#4a4a4a,#262626 72%);
          margin-bottom:16px;position:relative}
   .frame .label{position:absolute;top:10px;left:10px;font-size:10px;font-weight:800;
                 letter-spacing:.12em;text-transform:uppercase;background:var(--black);
@@ -60,7 +60,7 @@
 
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .card{border:2px solid var(--line);background:var(--ink);display:flex;flex-direction:column}
-  .card .img{aspect-ratio:1/1;background:radial-gradient(circle at 50% 42%,#1c1c1c,#090909 72%);
+  .card .img{aspect-ratio:1/1;background:radial-gradient(circle at 50% 45%,#4a4a4a,#262626 72%);
              border-bottom:2px solid var(--line)}
   .card .img img{width:100%;height:100%;object-fit:cover}
   .card .info{padding:10px;flex:1}
@@ -335,18 +335,19 @@ function garment(kind, graphic=""){
 }
 
 const PRODUCTS = [
-  { id:"sun-hoodie",    kind:"hoodie", name:"Sun Hoodie",    where:"chest print",      art:ART.sun,     photo:null },
-  { id:"stripe-tee",    kind:"tee",    name:"Stripe Tee",    where:"chest print",      art:ART.stripes, photo:null },
-  { id:"bloom-hoodie",  kind:"hoodie", name:"Bloom Hoodie",  where:"large back print", art:ART.flower,  photo:null },
-  { id:"rise-tee",      kind:"tee",    name:"Rise Tee",      where:"small chest print",art:ART.rise,    photo:null },
-  { id:"stars-tee",     kind:"tee",    name:"Stars Tee",     where:"front print",      art:ART.stars,   photo:null },
-  { id:"ridge-hoodie",  kind:"hoodie", name:"Ridge Hoodie",  where:"chest print",      art:ART.ridge,   photo:null }
+  { id:"sun-hoodie",    kind:"hoodie", name:"Sun Hoodie",    where:"chest print",      art:ART.sun,     photo:"img/sun-hoodie.webp" },
+  { id:"stripe-tee",    kind:"tee",    name:"Stripe Tee",    where:"chest print",      art:ART.stripes, photo:"img/stripe-tee.webp" },
+  { id:"bloom-hoodie",  kind:"hoodie", name:"Bloom Hoodie",  where:"large back print", art:ART.flower,  photo:"img/bloom-hoodie.webp" },
+  { id:"rise-tee",      kind:"tee",    name:"Rise Tee",      where:"small chest print",art:ART.rise,    photo:"img/rise-tee.webp" },
+  { id:"stars-tee",     kind:"tee",    name:"Stars Tee",     where:"front print",      art:ART.stars,   photo:"img/stars-tee.webp" },
+  { id:"ridge-hoodie",  kind:"hoodie", name:"Ridge Hoodie",  where:"chest print",      art:ART.ridge,   photo:"img/ridge-hoodie.webp" }
 ];
 const PLAIN = { tee:"Essential Tee", hoodie:"Essential Hoodie" };
 
 function picture(p, isB){
   if (isB && p.photo) return `<img src="${p.photo}" alt="${p.name}, black ${p.kind} with neon graphic" loading="lazy">`;
-  return garment(p.kind, isB ? p.art() : "");
+  if (!isB) return `<img src="img/plain-${p.kind === "hoodie" ? "hoodie-2" : "tee"}.webp" alt="Plain black ${p.kind}" loading="lazy">`;
+  return garment(p.kind, p.art());
 }
 
 const isB = variant === "b";
@@ -361,7 +362,9 @@ PRODUCTS.forEach(p => {
     <button class="buy" type="button" data-buy="${p.id}" data-name="${name}">Buy €${CONFIG.PRICE}</button>`;
   grid.appendChild(card);
 });
-document.querySelector("[data-hero]").innerHTML = picture(PRODUCTS[0], isB);
+document.querySelector("[data-hero]").innerHTML = isB
+  ? `<img src="img/sun-hoodie-model.webp" alt="Model wearing the Sun Hoodie, black with neon graphic">`
+  : `<img src="img/plain-hoodie.webp" alt="Model wearing a plain black hoodie">`;
 
 /* ===== Registro de eventos ===== */
 function track(type, data={}){
