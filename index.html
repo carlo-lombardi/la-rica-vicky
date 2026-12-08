@@ -109,6 +109,29 @@
   .thanks{display:none;text-align:center;padding:24px 0}
   .thanks.show{display:block}
 
+  /* Visor 360 */
+  .card .img.spin{position:relative;cursor:zoom-in;padding:0;border:0;border-bottom:2px solid var(--line);
+                  width:100%;display:block;color:inherit}
+  .badge360{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:var(--white);
+            font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 7px;border:1px solid #555}
+  .viewer{align-items:center;z-index:25}
+  .vbox{background:var(--black);width:min(94vw,600px);max-height:96vh;overflow:auto;padding:0 14px 16px}
+  .vbox .bands{margin:0 -14px 12px}
+  .vhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .vhead h2{font-size:22px}
+  .vhead .close{float:none;margin:0}
+  .stage{position:relative;width:100%;aspect-ratio:1/1;margin:8px 0;overflow:hidden;cursor:grab;
+         touch-action:pan-y;background:radial-gradient(circle at 50% 45%,#4a4a4a,#1c1c1c 74%);
+         user-select:none;-webkit-user-select:none}
+  .stage:active{cursor:grabbing}
+  .stage:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
+  .vnav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+  .vnav button{min-height:40px;border:2px solid #333;background:transparent;color:var(--white);font-size:13px;font-weight:700}
+  .vnav button[aria-pressed="true"]{border-color:var(--green);color:var(--green)}
+  .hint{text-align:center;color:var(--grey);font-size:12px;margin-bottom:10px}
+  .vbox .buy{width:100%}
+
   /* Cookies: Reject y Accept pesan igual */
   .cookies{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);
            border-top:2px solid var(--line);padding:12px 16px;display:none}
@@ -170,6 +193,26 @@
   <p>© La Rica Vicky · Dublin</p>
 </footer>
 
+<!-- Visor 360: 4 fotos reales (frente, costado, espalda, costado) -->
+<div class="modal viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+  <div class="vbox">
+    <div class="bands" aria-hidden="true"></div>
+    <div class="vhead">
+      <h2 id="viewerTitle"></h2>
+      <button class="close" type="button" aria-label="Close" data-vclose>×</button>
+    </div>
+    <div class="stage" tabindex="0" role="img" aria-roledescription="360 view" aria-label="Drag or use the arrow keys to turn the garment"></div>
+    <div class="vnav" role="group" aria-label="Views">
+      <button type="button" data-view="0">Front</button>
+      <button type="button" data-view="1">Side</button>
+      <button type="button" data-view="2">Back</button>
+      <button type="button" data-view="3">Side</button>
+    </div>
+    <p class="hint">Drag to turn it around</p>
+    <button class="buy" type="button" data-vbuy>Buy €35</button>
+  </div>
+</div>
+
 <!-- Puerta falsa -->
 <div class="modal" id="door" role="dialog" aria-modal="true" aria-labelledby="doorTitle">
   <div class="sheet">
@@ -227,7 +270,8 @@
 const CONFIG = {
   ENDPOINT: null,        // URL del backend de formularios. null = solo se guarda en este navegador (pruebas)
   META_PIXEL_ID: null,   // ID del píxel de Meta. Carga solo con consentimiento
-  PRICE: 35
+  PRICE: 35,
+  VIEWER_360: true       // visor 360 en la variante B. OJO: A no lo tiene; apagar antes de medir el A/B limpio
 };
 
 /* ===== Variante A/B =====
@@ -356,7 +400,10 @@ PRODUCTS.forEach(p => {
   const name = isB ? p.name : `${PLAIN[p.kind]} · Black`;
   const card = document.createElement("article");
   card.className = "card";
-  card.innerHTML = `<div class="img">${picture(p, isB)}</div>
+  const pic = (isB && CONFIG.VIEWER_360)
+    ? `<button class="img spin" type="button" data-spin="${p.id}" aria-label="Turn the ${p.name} around in 360°">${picture(p, isB)}<span class="badge360" aria-hidden="true">360°</span></button>`
+    : `<div class="img">${picture(p, isB)}</div>`;
+  card.innerHTML = `${pic}
     <div class="info"><h3>${name}</h3><div class="sub">${isB ? "Black pima · " + p.where : "Black pima · plain"}</div>
     <div class="price">€${CONFIG.PRICE}</div></div>
     <button class="buy" type="button" data-buy="${p.id}" data-name="${name}">Buy €${CONFIG.PRICE}</button>`;
@@ -387,19 +434,113 @@ const door = document.getElementById("door");
 const form = document.getElementById("doorForm");
 let currentProduct = null;
 grid.addEventListener("click", e => {
+  const s = e.target.closest("[data-spin]");
+  if (s) return openViewer(PRODUCTS.find(p => p.id === s.dataset.spin));
   const b = e.target.closest("[data-buy]"); if (!b) return;
-  currentProduct = b.dataset.buy;
-  door.querySelector("[data-product-name]").textContent = "the " + b.dataset.name;
-  track("buy_click", { product: currentProduct });
+  openDoor(b.dataset.buy, b.dataset.name, "card");
+});
+function openDoor(id, name, from){
+  currentProduct = id;
+  door.querySelector("[data-product-name]").textContent = "the " + name;
+  track("buy_click", { product: currentProduct, from });
   form.reset(); form.querySelector(".send").disabled = true;
   door.querySelector("[data-form]").style.display = "";
   door.querySelector("[data-thanks]").classList.remove("show");
   door.classList.add("open");
   door.querySelector(".close").focus();
-});
+}
 const closeDoor = () => door.classList.remove("open");
 door.addEventListener("click", e => { if (e.target === door || e.target.closest("[data-close]")) closeDoor(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeDoor(); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (door.classList.contains("open")) closeDoor(); else closeViewer();
+});
+
+/* ===== Visor 360 =====
+   No es un modelo 3D: son 4 fotos reales de Printful (frente, costado, espalda, costado).
+   Al arrastrar, se funde una vista con la siguiente y la prenda "gira". */
+const viewer = document.getElementById("viewer");
+const stage = viewer.querySelector(".stage");
+const VIEWS = ["front", "left", "back", "right"];
+const N = VIEWS.length;
+let vProduct = null, pos = 0, drag = null, anim = null, lastFocus = null;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function renderSpin(){
+  const p = ((pos % N) + N) % N, a = Math.floor(p), b = (a + 1) % N, t = p - a;
+  [...stage.children].forEach((img, i) => {
+    img.style.opacity = i === a ? 1 : i === b ? t : 0;
+    img.style.zIndex = i === a ? 1 : i === b ? 2 : 0;
+  });
+  const near = Math.round(p) % N;
+  viewer.querySelectorAll("[data-view]").forEach(btn => btn.setAttribute("aria-pressed", String(+btn.dataset.view === near)));
+}
+function stopAnim(){ if (anim) cancelAnimationFrame(anim); anim = null; }
+function animateTo(target, ms = 450){
+  stopAnim();
+  if (reduceMotion) { pos = target; return renderSpin(); }
+  const from = pos, t0 = performance.now();
+  const step = now => {
+    const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+    pos = from + (target - from) * e; renderSpin();
+    anim = k < 1 ? requestAnimationFrame(step) : null;
+  };
+  anim = requestAnimationFrame(step);
+}
+function openViewer(p){
+  vProduct = p; lastFocus = document.activeElement;
+  viewer.querySelector("#viewerTitle").textContent = p.name;
+  const label = { front:"front", left:"left side", back:"back", right:"right side" };
+  stage.innerHTML = VIEWS.map(v => `<img src="img/360/${p.id}-${v}.webp" alt="${p.name}, ${label[v]} view" draggable="false">`).join("");
+  pos = 0; renderSpin();
+  viewer.classList.add("open");
+  stage.focus();
+  track("view_360", { product: p.id });
+  // Una vuelta completa al abrir, para que se note que gira; se corta si el usuario la toca
+  if (!reduceMotion) Promise.all([...stage.children].map(i => i.decode().catch(()=>{}))).then(() => {
+    if (vProduct === p && viewer.classList.contains("open") && !drag) animateTo(N, 3200);
+  });
+}
+function closeViewer(){
+  if (!viewer.classList.contains("open")) return;
+  stopAnim(); viewer.classList.remove("open"); vProduct = null;
+  if (lastFocus) lastFocus.focus();
+}
+stage.addEventListener("pointerdown", e => {
+  stopAnim(); drag = { x: e.clientX, pos, moved: false };
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (Math.abs(dx) > 3) drag.moved = true;
+  pos = drag.pos - (dx / stage.clientWidth) * 2;   // un ancho de pantalla = media vuelta
+  renderSpin();
+});
+const endDrag = () => {
+  if (!drag) return;
+  if (drag.moved) track("turn_360", { product: vProduct && vProduct.id });
+  drag = null; animateTo(Math.round(pos), 300);
+};
+stage.addEventListener("pointerup", endDrag);
+stage.addEventListener("pointercancel", endDrag);
+stage.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { e.preventDefault(); animateTo(Math.round(pos) + 1); }
+  if (e.key === "ArrowLeft")  { e.preventDefault(); animateTo(Math.round(pos) - 1); }
+});
+viewer.addEventListener("click", e => {
+  if (e.target === viewer || e.target.closest("[data-vclose]")) return closeViewer();
+  const v = e.target.closest("[data-view]");
+  if (v) {   // ir por el camino más corto a esa vista
+    const cur = Math.round(pos), want = +v.dataset.view;
+    let d = ((want - cur) % N + N) % N; if (d > N/2) d -= N;
+    return animateTo(cur + d);
+  }
+  if (e.target.closest("[data-vbuy]")) {
+    const p = vProduct; closeViewer();
+    openDoor(p.id, p.name, "viewer_360");
+  }
+});
 
 form.addEventListener("change", () => {
   const f = new FormData(form);
