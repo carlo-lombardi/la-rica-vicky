@@ -4,215 +4,179 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>La Rica Vicky · Lima chicha × Irish colours</title>
-<meta name="description" content="Lima chicha street style on black Peruvian pima. First drop before St Patrick's Day.">
+<title>La Rica Vicky · Drop 01</title>
+<meta name="description" content="Original neon graphics on black pima cotton tees and hoodies. First drop before St Patrick's Day.">
 <style>
   :root{
-    --black:#0a0a0a; --ink:#141414; --green:#39ff14; --orange:#ff7a00;
-    --pink:#ff2e93; --yellow:#ffe600; --white:#f5f5f5; --grey:#8a8a8a;
-    --display:"Impact","Haettenschweiler","Arial Narrow Bold","Franklin Gothic Heavy",sans-serif;
+    --black:#0a0a0a; --ink:#131313; --line:#262626;
+    --green:#39ff14; --yellow:#ffe600; --orange:#ff7a00; --pink:#ff2e93;
+    --white:#f2f2f2; --grey:#9a9a9a;
+    --display:"Arial Black","Helvetica Neue",Impact,system-ui,sans-serif;
     --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --bands:linear-gradient(90deg,var(--green) 0 25%,var(--yellow) 25% 50%,var(--orange) 50% 75%,var(--pink) 75% 100%);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{background:var(--black)}
   body{background:var(--black);color:var(--white);font-family:var(--body);line-height:1.5;
-       max-width:560px;margin:0 auto;padding-bottom:96px;overflow-x:hidden}
+       max-width:560px;margin:0 auto;padding-bottom:110px;overflow-x:hidden}
   a{color:inherit}
   button{font:inherit;cursor:pointer}
+  img,svg{display:block;max-width:100%}
 
-  /* Afiche: franja que corre */
-  .ticker{background:var(--yellow);color:var(--black);font-family:var(--display);
-          font-size:15px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;
-          border-bottom:3px solid var(--pink)}
-  .ticker span{display:inline-block;padding:6px 0;animation:run 22s linear infinite}
-  @keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.ticker span{animation:none}}
+  /* Franja en degradé por pasos: la firma visual de la marca */
+  .bands{height:8px;background:var(--bands)}
+  .bands.thin{height:4px}
 
-  header{position:sticky;top:0;z-index:5;background:var(--black);display:flex;
-         align-items:center;justify-content:space-between;padding:12px 16px;
-         border-bottom:2px solid var(--green)}
-  .logo svg{display:block;height:44px;width:auto}
-  .bag{width:36px;height:36px;border:2px solid var(--orange);border-radius:50%;
-       display:grid;place-items:center;color:var(--orange);font-weight:800}
+  header{position:sticky;top:0;z-index:5;background:var(--black);display:flex;align-items:center;
+         justify-content:space-between;padding:12px 16px;border-bottom:2px solid var(--line)}
+  .logo{font-family:var(--display);font-size:20px;letter-spacing:-.02em;text-decoration:none;
+        background:var(--bands);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+       border:2px solid var(--white);padding:3px 8px}
 
-  /* Letras chicha: relleno, contorno y sombra en capas */
-  .chicha{font-family:var(--display);text-transform:uppercase;line-height:.92;
-          color:var(--yellow);-webkit-text-stroke:2px var(--black);
-          text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--green),9px 9px 0 rgba(255,122,0,.9)}
+  .hero{padding:22px 16px 28px}
+  .kicker{display:flex;justify-content:space-between;font-size:11px;font-weight:800;
+          letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:12px}
+  .kicker b{color:var(--green)}
+  .hero h1{font-family:var(--display);font-size:clamp(40px,12vw,64px);line-height:.95;
+           letter-spacing:-.03em;text-transform:uppercase;margin-bottom:12px}
+  .hero h1 em{font-style:normal;color:var(--green)}
+  .hero p{font-size:17px;color:#cfcfcf;max-width:32ch;margin-bottom:18px}
+  .frame{border:2px solid var(--line);background:radial-gradient(circle at 50% 42%,#1c1c1c,#090909 70%);
+         margin-bottom:16px;position:relative}
+  .frame .label{position:absolute;top:10px;left:10px;font-size:10px;font-weight:800;
+                letter-spacing:.12em;text-transform:uppercase;background:var(--black);
+                border:1.5px solid var(--line);padding:3px 7px;color:var(--grey)}
+  .cta{display:flex;justify-content:center;align-items:center;min-height:52px;background:var(--green);
+       color:var(--black);font-weight:900;font-size:16px;letter-spacing:.08em;text-transform:uppercase;
+       text-decoration:none;border:0}
+  .cta:active{transform:scale(.98)}
+  .note{margin-top:12px;font-size:12px;color:var(--grey);text-align:center}
 
-  .hero{position:relative;padding:28px 16px 24px;text-align:center;overflow:hidden}
-  .hero .kicker{display:inline-block;background:var(--pink);color:var(--black);
-                font-weight:900;font-size:13px;letter-spacing:.08em;padding:4px 10px;
-                transform:rotate(-2deg);margin-bottom:14px}
-  .hero h1{font-size:clamp(44px,13vw,72px);margin-bottom:18px}
-  .hero h1 .x{color:var(--green);display:block;font-size:.6em;text-shadow:3px 3px 0 var(--orange)}
-  .hero p.sub{font-size:17px;color:var(--white);max-width:30ch;margin:0 auto 18px}
-  .hero .art{margin:6px auto 18px;max-width:340px}
-  .cta{display:inline-block;background:var(--green);color:var(--black);font-weight:900;
-       font-size:18px;padding:14px 28px;border:3px solid var(--black);
-       box-shadow:5px 5px 0 var(--orange);text-decoration:none;letter-spacing:.04em}
-  .cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--orange)}
-  .badge{margin:18px 16px 0;padding:10px 12px;border:1.5px dashed var(--grey);
-         color:#cfcfcf;font-size:13px;text-align:center}
-
-  .orn{position:absolute;opacity:.95;pointer-events:none}
-
-  section{padding:32px 16px}
-  h2{font-size:clamp(32px,9vw,44px);margin-bottom:18px;text-align:center}
+  section{padding:30px 16px}
+  .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+  h2{font-family:var(--display);font-size:28px;letter-spacing:-.02em;text-transform:uppercase}
+  .head span{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--grey);text-transform:uppercase}
 
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .card{background:var(--ink);border:2px solid #262626;padding:10px;display:flex;
-        flex-direction:column;gap:8px}
-  .card .img{background:radial-gradient(circle at 50% 40%,#1d1d1d,#0f0f0f);aspect-ratio:1/1;
-             display:grid;place-items:center}
+  .card{border:2px solid var(--line);background:var(--ink);display:flex;flex-direction:column}
+  .card .img{aspect-ratio:1/1;background:radial-gradient(circle at 50% 42%,#1c1c1c,#090909 72%);
+             border-bottom:2px solid var(--line)}
+  .card .img img{width:100%;height:100%;object-fit:cover}
+  .card .info{padding:10px;flex:1}
   .card h3{font-size:15px;line-height:1.2}
-  .card .es{color:var(--grey);font-size:12px}
-  .card .price{font-family:var(--display);font-size:22px;color:var(--orange)}
-  .buy{background:var(--green);color:var(--black);border:0;font-weight:900;padding:10px 6px;
-       box-shadow:3px 3px 0 var(--pink);font-size:15px}
+  .card .sub{font-size:12px;color:var(--grey)}
+  .card .price{font-weight:900;color:var(--green);margin-top:4px}
+  .buy{background:var(--green);color:var(--black);border:0;font-weight:900;min-height:44px;
+       letter-spacing:.06em;text-transform:uppercase;font-size:14px}
 
-  .story{margin:8px 16px;padding:22px 18px;border:3px solid var(--orange);
-         box-shadow:6px 6px 0 var(--green);background:var(--ink)}
-  .story h2{text-align:left;font-size:30px}
-  .story p{margin-bottom:12px}
-  .story .sign{font-family:var(--display);color:var(--pink);font-size:22px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+  .stats div{border:2px solid var(--line);padding:14px 6px;font-size:12px;color:#cfcfcf}
+  .stats strong{display:block;font-family:var(--display);font-size:20px;color:var(--white);margin-bottom:2px}
 
-  .dict{display:grid;gap:8px}
-  .dict div{display:flex;justify-content:space-between;align-items:baseline;
-            border-bottom:2px dotted #333;padding:8px 2px;font-size:16px}
-  .dict b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--yellow)}
-  .dict i{font-style:normal;color:var(--green);font-weight:800}
+  .about{border:2px solid var(--line);padding:20px 18px;background:var(--ink)}
+  .about h2{font-size:22px;margin-bottom:10px}
+  .about p{color:#cfcfcf;margin-bottom:10px}
+  .about p:last-child{margin-bottom:0}
 
-  .pima{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;font-size:13px}
-  .pima div{border:2px solid #262626;padding:12px 6px}
-  .pima strong{display:block;font-family:var(--display);font-weight:400;font-size:20px;color:var(--orange)}
+  footer{padding:26px 16px;text-align:center;color:var(--grey);font-size:13px}
+  footer nav{display:flex;gap:18px;justify-content:center;margin:14px 0 8px}
 
-  footer{padding:28px 16px;text-align:center;color:var(--grey);font-size:13px;border-top:2px solid var(--pink)}
-  footer nav{display:flex;gap:18px;justify-content:center;margin-bottom:8px}
-
-  /* Modal de la puerta falsa */
+  /* Puerta falsa */
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;z-index:20;
          align-items:flex-end;justify-content:center}
   .modal.open{display:flex}
-  .sheet{background:var(--black);border-top:4px solid var(--green);width:100%;max-width:560px;
-         max-height:92vh;overflow:auto;padding:22px 18px 28px}
-  .sheet h2{font-size:34px;text-align:left;margin-bottom:8px}
-  .sheet .lead{margin-bottom:18px}
-  .q{margin:16px 0;border:0}
+  .sheet{background:var(--black);width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:0 18px 28px}
+  .sheet .bands{margin:0 -18px 20px}
+  .sheet h2{font-size:30px;margin-bottom:8px}
+  .sheet .lead{margin-bottom:8px;color:#cfcfcf}
+  .q{margin:18px 0;border:0}
   .q legend{font-weight:800;margin-bottom:8px}
   .opts{display:flex;flex-wrap:wrap;gap:8px}
   .opts label{border:2px solid #333;padding:8px 12px;cursor:pointer}
   .opts input{position:absolute;opacity:0}
-  .opts input:checked+span{color:var(--black)}
-  .opts label:has(input:checked){background:var(--yellow);border-color:var(--yellow);color:var(--black)}
-  .opts input:focus-visible+span{outline:2px solid var(--green);outline-offset:4px}
-  .field{display:block;margin:16px 0 8px}
-  .field input{width:100%;padding:12px;background:var(--ink);border:2px solid #333;color:var(--white);font-size:16px}
-  .consent{display:flex;gap:10px;font-size:13px;color:#cfcfcf;margin:10px 0 16px}
+  .opts label:has(input:checked){background:var(--green);border-color:var(--green);color:var(--black);font-weight:800}
+  .opts label:has(input:focus-visible){outline:2px solid var(--yellow);outline-offset:2px}
+  .field{display:block;margin:18px 0 8px;font-weight:800}
+  .field input{display:block;width:100%;margin-top:6px;padding:12px;background:var(--ink);border:2px solid #333;
+               color:var(--white);font-size:16px;font-weight:400}
+  .consent{display:flex;gap:10px;font-size:13px;color:#cfcfcf;margin:10px 0 18px}
   .consent input{margin-top:3px;flex:none;width:18px;height:18px}
-  .send{width:100%;background:var(--orange);color:var(--black);border:0;font-weight:900;font-size:18px;padding:14px}
-  .send:disabled{opacity:.4;cursor:not-allowed}
-  .close{background:none;border:0;color:var(--grey);float:right;font-size:28px;line-height:1}
+  .send{width:100%;background:var(--green);color:var(--black);border:0;font-weight:900;font-size:16px;
+        min-height:50px;letter-spacing:.08em;text-transform:uppercase}
+  .send:disabled{opacity:.35;cursor:not-allowed}
+  .close{background:none;border:0;color:var(--grey);float:right;font-size:30px;line-height:1;margin-top:-6px}
   .thanks{display:none;text-align:center;padding:24px 0}
   .thanks.show{display:block}
 
-  /* Versión A (control): tienda premium genérica, sin chicha, sin Perú, sin Irlanda */
-  html[data-variant="a"] .ticker,
-  html[data-variant="a"] .orn{display:none}
-  html[data-variant="a"] .chicha{color:var(--white);-webkit-text-stroke:0;text-shadow:none;
-                                 font-family:var(--body);font-weight:800;letter-spacing:-.01em}
-  html[data-variant="a"] .hero h1 .x{color:var(--grey);text-shadow:none}
-  html[data-variant="a"] .hero .kicker{background:var(--white);transform:none}
-
-  /* Cookies */
+  /* Cookies: Reject y Accept pesan igual */
   .cookies{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);
-           border-top:2px solid var(--yellow);padding:12px 16px;display:none}
+           border-top:2px solid var(--line);padding:12px 16px;display:none}
   .cookies.show{display:block}
-  .cookies .in{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .cookies p{flex:1 1 220px;font-size:13px}
-  .cookies button{flex:1 1 100px;padding:10px;border:2px solid var(--white);background:transparent;
-                  color:var(--white);font-weight:800}
+  .cookies .in{max-width:560px;margin:0 auto}
+  .cookies p{font-size:13px;margin-bottom:10px}
+  .cookies .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cookies button{min-height:44px;border:2px solid var(--white);background:transparent;color:var(--white);
+                  font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 </style>
 </head>
 <body>
 
-<div class="ticker" aria-hidden="true"><span>
-  ★ STRAIGHT OUTTA LA VICTORIA ★ SLÁINTE, CAUSA ★ FIRST DROP BEFORE ST PATRICK'S DAY ★ LLUEVE, PE ★ GRAND, CAUSA ★
-  ★ STRAIGHT OUTTA LA VICTORIA ★ SLÁINTE, CAUSA ★ FIRST DROP BEFORE ST PATRICK'S DAY ★ LLUEVE, PE ★ GRAND, CAUSA ★
-</span></div>
-
+<div class="bands" aria-hidden="true"></div>
 <header>
-  <a class="logo" href="#" aria-label="La Rica Vicky home">
-    <svg viewBox="0 0 260 60" role="img" aria-label="La Rica Vicky">
-      <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#39ff14"/><stop offset="1" stop-color="#ff7a00"/></linearGradient></defs>
-      <text x="6" y="44" font-family="Impact, Arial Black, sans-serif" font-size="40" font-style="italic"
-            fill="#ff2e93" transform="translate(3,3)">La Rica Vicky</text>
-      <text x="6" y="44" font-family="Impact, Arial Black, sans-serif" font-size="40" font-style="italic"
-            fill="url(#lg)" stroke="#0a0a0a" stroke-width="1.5">La Rica Vicky</text>
-    </svg>
-  </a>
-  <div class="bag" aria-hidden="true">0</div>
+  <a class="logo" href="#">LA RICA VICKY</a>
+  <span class="tag">Drop 01</span>
 </header>
 
 <main>
   <section class="hero">
-    <svg class="orn" style="left:8px;top:18px" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.9 7.1H22l-5.8 4.4 2.2 7.2L12 15.4 5.6 19.7l2.2-7.2L2 8.1h7.1z" fill="#ffe600"/></svg>
-    <svg class="orn" style="right:10px;top:70px" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" data-shamrock></svg>
-    <svg class="orn" style="left:14px;top:240px" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true" data-shamrock></svg>
-
-    <span class="kicker" data-copy="kicker"></span>
-    <h1 class="chicha" data-copy="h1"></h1>
-    <p class="sub" data-copy="sub"></p>
-    <div class="art" data-hero></div>
+    <div class="kicker"><span>Tees &amp; hoodies</span><b>€35</b></div>
+    <h1 data-copy="h1"></h1>
+    <p data-copy="sub"></p>
+    <div class="frame"><span class="label" data-copy="label"></span><div data-hero></div></div>
     <a class="cta" href="#shop">Shop the drop</a>
+    <p class="note" data-copy="note"></p>
   </section>
 
-  <p class="badge" data-copy="badge"></p>
+  <div class="bands thin" aria-hidden="true"></div>
 
   <section id="shop">
-    <h2 class="chicha" data-copy="shopTitle"></h2>
+    <div class="head"><h2>The drop</h2><span>6 pieces</span></div>
     <div class="grid" data-grid></div>
   </section>
 
-  <div class="story" data-variant-only="b">
-    <h2 class="chicha">From La Victoria to Dublin</h2>
-    <p>I grew up in La Victoria, Lima, right by Gamarra, the city's huge garment market. I sold clothes on those streets.</p>
-    <p>Almost ten years ago I moved to Dublin. Chicha is the poster art of my barrio: neon letters on black, painted for concerts and parties. Your flag has the same green and orange. So I put the two together.</p>
-    <p class="sign">Carlo</p>
-  </div>
-
-  <section data-variant-only="b">
-    <h2 class="chicha">Speak barrio</h2>
-    <div class="dict">
-      <div><b>Bacán</b><span>means</span><i>Deadly</i></div>
-      <div><b>Jato</b><span>means</span><i>Gaff</i></div>
-      <div><b>Causa</b><span>means</span><i>Mate</i></div>
-      <div><b>Llueve, pe</b><span>means</span><i>Grand soft day</i></div>
+  <section>
+    <div class="head"><h2>The cotton</h2></div>
+    <div class="stats">
+      <div><strong>34&nbsp;mm+</strong>extra-long pima fibre</div>
+      <div><strong>Peru</strong>where the cotton grows</div>
+      <div><strong>10 washes</strong>our softness test, results on Instagram</div>
     </div>
   </section>
 
   <section>
-    <h2 class="chicha">Why pima</h2>
-    <div class="pima">
-      <div><strong>34&nbsp;mm+</strong>extra-long staple cotton fibre</div>
-      <div data-variant-only="b"><strong>Peru</strong>where the cotton is grown</div>
-      <div data-variant-only="a"><strong>180 g</strong>midweight jersey</div>
-      <div><strong>10 washes</strong>our test, results on Instagram</div>
+    <div class="about">
+      <h2>About</h2>
+      <p>La Rica Vicky is a small label started in Dublin by Carlo, who grew up in La Victoria, Lima, next to Gamarra, the city's garment district.</p>
+      <p>The first drop is being lined up with family in Gamarra, in black pima cotton.</p>
     </div>
   </section>
 </main>
 
+<div class="bands thin" aria-hidden="true"></div>
 <footer>
-  <nav><a href="#" aria-label="Instagram">Instagram</a><a href="privacy.html">Privacy</a><a href="#" data-contact>Contact</a></nav>
+  <span class="logo">LA RICA VICKY</span>
+  <nav><a href="#">Instagram</a><a href="privacy.html">Privacy</a></nav>
   <p>© La Rica Vicky · Dublin</p>
 </footer>
 
 <!-- Puerta falsa -->
 <div class="modal" id="door" role="dialog" aria-modal="true" aria-labelledby="doorTitle">
   <div class="sheet">
+    <div class="bands" aria-hidden="true"></div>
     <button class="close" type="button" aria-label="Close" data-close>×</button>
     <div data-form>
-      <h2 class="chicha" id="doorTitle">Not yet, causa</h2>
+      <h2 id="doorTitle">Not yet</h2>
       <p class="lead">This piece isn't on sale yet. The first drop lands before St Patrick's Day. Two quick questions and we'll tell you when it's out. Nothing is charged.</p>
       <form id="doorForm" novalidate>
         <fieldset class="q">
@@ -242,17 +206,19 @@
       </form>
     </div>
     <div class="thanks" data-thanks>
-      <h2 class="chicha" style="text-align:center">Sláinte, causa!</h2>
-      <p>Thanks. You're helping decide what we make.</p>
+      <h2>Thanks!</h2>
+      <p>You're helping decide what we make.</p>
     </div>
   </div>
 </div>
 
 <div class="cookies" id="cookies" role="region" aria-label="Cookie choice">
   <div class="in">
-    <p>We'd like to use cookies to measure interest in the drop (Meta pixel). Nothing loads unless you accept.</p>
-    <button type="button" data-cookie="reject">Reject</button>
-    <button type="button" data-cookie="accept">Accept</button>
+    <p>We'd like to use cookies to measure which ads bring visitors (Meta pixel). Nothing loads unless you accept.</p>
+    <div class="row">
+      <button type="button" data-cookie="reject">Reject</button>
+      <button type="button" data-cookie="accept">Accept</button>
+    </div>
   </div>
 </div>
 
@@ -265,6 +231,7 @@ const CONFIG = {
 };
 
 /* ===== Variante A/B =====
+   A = prendas negras lisas. B = prendas negras con diseño. Todo lo demás es igual.
    ?v=a o ?v=b la fuerza (para revisar). Sin parámetro: al azar.
    Solo se guarda en el navegador si el visitante acepta cookies. */
 const params = new URLSearchParams(location.search);
@@ -276,91 +243,125 @@ if (!["a","b"].includes(variant)) {
 document.documentElement.dataset.variant = variant;
 
 const COPY = {
-  a: {
-    kicker: "NEW · BLACK PIMA ESSENTIALS",
-    h1: "Premium<span class='x'>Pima Tee</span>",
-    sub: "Soft extra-long staple cotton. Black tees and hoodies. €35.",
-    badge: "Product preview. First drop before St Patrick's Day.",
-    shopTitle: "The drop"
-  },
-  b: {
-    kicker: "¡LLEGÓ A DUBLÍN!",
-    h1: "Lima chicha<span class='x'>× Irish colours</span>",
-    sub: "The poster art of La Victoria, Lima, in your green and orange. On black Peruvian pima.",
-    badge: "AI design preview · Final designs by Lima chicha artists",
-    shopTitle: "The drop"
-  }
+  a: { h1: "Black <em>pima</em> essentials",
+       sub: "Soft, heavy, plain black tees and hoodies in extra-long staple cotton.",
+       label: "Product preview",
+       note: "Product previews. First drop before St Patrick's Day." },
+  b: { h1: "Neon <em>on</em> black",
+       sub: "Original graphics in four fluorescent inks on soft black pima tees and hoodies.",
+       label: "Design preview",
+       note: "Design previews made with AI. Final artwork by commissioned artists." }
 };
 document.querySelectorAll("[data-copy]").forEach(el => { el.innerHTML = COPY[variant][el.dataset.copy]; });
-document.querySelectorAll("[data-variant-only]").forEach(el => {
-  if (el.dataset.variantOnly !== variant) el.remove();
-});
 
-/* ===== Arte (SVG originales) ===== */
-const C = {g:"#39ff14", o:"#ff7a00", p:"#ff2e93", y:"#ffe600"};
-const shamrock = (fill) => `<g fill="${fill}"><circle cx="14" cy="14" r="8"/><circle cx="26" cy="14" r="8"/><circle cx="20" cy="24" r="8"/><rect x="18.5" y="24" width="3" height="14" rx="1.5"/></g>`;
-document.querySelectorAll("[data-shamrock]").forEach((el,i) => el.innerHTML = shamrock(i % 2 ? C.o : C.g));
+/* ===== Arte provisional (SVG sin texto) =====
+   Cuando lleguen las fotos de Printful: poner la ruta en `photo` (ej. "img/sun-hoodie.jpg"). */
+const C = {g:"#39ff14", y:"#ffe600", o:"#ff7a00", p:"#ff2e93", k:"#0a0a0a"};
+const BANDS = [C.g, C.y, C.o, C.p];
 
 const star = (x,y,r,fill) => {
-  let pts = [];
-  for (let i=0;i<10;i++){ const a = Math.PI/5*i - Math.PI/2, rr = i%2 ? r*.45 : r; pts.push((x+rr*Math.cos(a)).toFixed(1)+","+(y+rr*Math.sin(a)).toFixed(1)); }
-  return `<polygon points="${pts.join(" ")}" fill="${fill}"/>`;
+  const pts = [];
+  for (let i=0;i<8;i++){ const a = Math.PI/4*i - Math.PI/2, rr = i%2 ? r*.38 : r;
+    pts.push((x+rr*Math.cos(a)).toFixed(1)+","+(y+rr*Math.sin(a)).toFixed(1)); }
+  return `<polygon points="${pts.join(" ")}" fill="${fill}" stroke="${C.k}" stroke-width=".8"/>`;
 };
+
+const ART = {
+  sun: (cx=100, cy=98, s=1) => {
+    let out = "";
+    for (let band=3; band>=0; band--) {           // rayos en franjas: de afuera hacia adentro
+      const r1 = (20 + band*5)*s, r2 = (25 + band*5)*s;
+      for (let i=0;i<16;i++){
+        const a = i*Math.PI/8, w = Math.PI/22;
+        const p = [[cx+r1*Math.cos(a-w), cy+r1*Math.sin(a-w)],[cx+r2*Math.cos(a), cy+r2*Math.sin(a)],[cx+r1*Math.cos(a+w), cy+r1*Math.sin(a+w)]];
+        out += `<polygon points="${p.map(q=>q.map(n=>n.toFixed(1)).join(",")).join(" ")}" fill="${BANDS[band]}"/>`;
+      }
+    }
+    return out + `<circle cx="${cx}" cy="${cy}" r="${19*s}" fill="none" stroke="${C.p}" stroke-width="${2.5*s}"/>
+                  <circle cx="${cx}" cy="${cy}" r="${14*s}" fill="${C.y}" stroke="${C.k}" stroke-width="1.5"/>
+                  <circle cx="${cx}" cy="${cy}" r="${7*s}" fill="${C.o}"/>`;
+  },
+  stripes: () => {
+    let out = "";
+    const zig = (y, h, fill) => {
+      let d = `M62 ${y}`;
+      for (let x=62; x<=138; x+=8) d += ` L${x+4} ${y-4} L${x+8} ${y}`;
+      d += ` L138 ${y+h}`;
+      for (let x=138; x>=62; x-=8) d += ` L${x-4} ${y+h+4} L${x-8} ${y+h}`;
+      return `<path d="${d} Z" fill="${fill}"/>`;
+    };
+    BANDS.forEach((c,i) => out += zig(76 + i*11, 7, c));
+    return out + star(56,96,7,C.y) + star(144,96,7,C.g);
+  },
+  flower: () => {
+    let out = "";
+    const petals = 8;
+    [[C.p,30,12],[C.o,26,10],[C.g,21,7.5]].forEach(([c,len,w]) => {
+      for (let i=0;i<petals;i++){
+        const a = i*360/petals;
+        out += `<ellipse cx="100" cy="${100-len/1.6}" rx="${w}" ry="${len/1.6}" fill="${c}" stroke="${C.k}" stroke-width="1" transform="rotate(${a} 100 100)"/>`;
+      }
+    });
+    return out + star(100,100,11,C.y) + star(64,62,5,C.o) + star(136,62,5,C.p) + star(64,138,5,C.g) + star(136,138,5,C.y);
+  },
+  rise: () => {                                    // emblema chico, pecho izquierdo
+    let out = "";
+    for (let band=3; band>=0; band--) {
+      const r = 7 + band*3.2;
+      out += `<path d="M${125-r} 82 A${r} ${r} 0 0 1 ${125+r} 82 Z" fill="${BANDS[band]}"/>`;
+    }
+    return out + `<path d="M${125-21} 82 A21 21 0 0 1 ${125+21} 82" fill="none" stroke="${C.p}" stroke-width="1.5"/>
+                  <line x1="100" y1="83" x2="150" y2="83" stroke="${C.g}" stroke-width="2"/>`;
+  },
+  stars: () => {
+    const spots = [[78,150,6],[100,158,8],[122,148,6],[88,134,5],[114,130,6],[70,118,4],[130,116,4],[100,112,4],[84,98,3],[118,96,3]];
+    return spots.map(([x,y,r],i) => star(x,y,r,BANDS[i%4])).join("");
+  },
+  ridge: () => {
+    const ridge = (y, c) => `<polyline points="62,${y} 78,${y-16} 92,${y-4} 104,${y-24} 118,${y-6} 130,${y-18} 140,${y}" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="miter" stroke-linecap="square"/>`;
+    return ART.sun(97, 76, .34) + ridge(128, C.p) + ridge(118, C.o) + ridge(108, C.g);
+  }
+};
+
 const TEE = "M60 20 L85 10 Q100 22 115 10 L140 20 L170 50 L148 70 L140 62 L140 185 L60 185 L60 62 L52 70 L30 50 Z";
 const HOODIE = "M62 34 Q70 6 100 6 Q130 6 138 34 L170 56 L160 182 L142 182 L140 92 L140 188 L60 188 L60 92 L58 182 L40 182 L30 56 Z";
 
-function chichaGraphic(lines, colors, extra=""){
-  const size = lines.length > 2 ? 17 : 22;
-  const txt = lines.map((t,i) => {
-    const y = 104 + (i - (lines.length-1)/2) * (size + 4);
-    const c = colors[i % colors.length];
-    return `<text x="100" y="${y+2}" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="${size}" fill="${C.p}">${t}</text>
-            <text x="100" y="${y}" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="${size}" fill="${c}" stroke="#0a0a0a" stroke-width=".8">${t}</text>`;
-  }).join("");
-  return extra + txt;
-}
-
-function garment(kind, graphic){
-  const path = kind === "hoodie" ? HOODIE : TEE;
-  return `<svg viewBox="0 0 200 200" width="100%" role="img" aria-label="${kind}">
-    <path d="${path}" fill="#050505" stroke="#2c2c2c" stroke-width="2"/>
-    ${kind === "hoodie" ? '<path d="M82 34 Q100 52 118 34" fill="none" stroke="#2c2c2c" stroke-width="2"/>' : ""}
-    ${graphic}
+function garment(kind, graphic=""){
+  const hood = kind === "hoodie" ? `<path d="M82 34 Q100 52 118 34" fill="none" stroke="#2c2c2c" stroke-width="2"/>
+                                    <path d="M76 150 L124 150 L128 176 L72 176 Z" fill="none" stroke="#222" stroke-width="1.5"/>` : "";
+  return `<svg viewBox="0 0 200 200" width="100%" role="img" aria-label="Black ${kind}">
+    <path d="${kind === "hoodie" ? HOODIE : TEE}" fill="#050505" stroke="#2c2c2c" stroke-width="2"/>${hood}${graphic}
   </svg>`;
 }
 
 const PRODUCTS = [
-  { id:"bacan-tee", kind:"tee", name:"Bacán Tee", es:"bacán = deadly",
-    art:() => chichaGraphic(["BACÁN","= DEADLY"], [C.y, C.g], star(70,72,7,C.o)+star(130,72,7,C.g)) },
-  { id:"jato-hoodie", kind:"hoodie", name:"Jato Hoodie", es:"jato = gaff",
-    art:() => chichaGraphic(["MI JATO","YOUR GAFF"], [C.g, C.o], `<g transform="translate(86,118) scale(.7)">${shamrock(C.g)}</g>`) },
-  { id:"slainte-tee", kind:"tee", name:"Sláinte Causa Tee", es:"causa = mate",
-    art:() => chichaGraphic(["SLÁINTE","CAUSA"], [C.o, C.y], star(100,58,8,C.p)) },
-  { id:"llueve-hoodie", kind:"hoodie", name:"Llueve, Pe Hoodie", es:"it's raining, pe",
-    art:() => chichaGraphic(["LLUEVE,","PE"], [C.y, C.g], [70,90,110,130].map((x,i)=>`<rect x="${x}" y="${128+(i%2)*6}" width="3" height="12" rx="1.5" fill="${i%2?C.o:C.g}"/>`).join("")) },
-  { id:"craic-tee", kind:"tee", name:"Craic Chicha Tee", es:"craic + chicha",
-    art:() => chichaGraphic(["CRAIC","CHICHA"], [C.g, C.p], star(68,130,6,C.y)+star(132,130,6,C.o)) },
-  { id:"sol-hoodie", kind:"hoodie", name:"Sol de Lima Hoodie", es:"Lima sun, Dublin rain",
-    art:() => `<circle cx="100" cy="92" r="20" fill="${C.o}"/>` +
-      Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${100+26*Math.cos(a)}" y1="${92+26*Math.sin(a)}" x2="${100+36*Math.cos(a)}" y2="${92+36*Math.sin(a)}" stroke="${i%2?C.y:C.g}" stroke-width="4" stroke-linecap="round"/>`}).join("") +
-      `<text x="100" y="150" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="16" fill="${C.g}">SOL DE LIMA</text>` }
+  { id:"sun-hoodie",    kind:"hoodie", name:"Sun Hoodie",    where:"chest print",      art:ART.sun,     photo:null },
+  { id:"stripe-tee",    kind:"tee",    name:"Stripe Tee",    where:"chest print",      art:ART.stripes, photo:null },
+  { id:"bloom-hoodie",  kind:"hoodie", name:"Bloom Hoodie",  where:"large back print", art:ART.flower,  photo:null },
+  { id:"rise-tee",      kind:"tee",    name:"Rise Tee",      where:"small chest print",art:ART.rise,    photo:null },
+  { id:"stars-tee",     kind:"tee",    name:"Stars Tee",     where:"front print",      art:ART.stars,   photo:null },
+  { id:"ridge-hoodie",  kind:"hoodie", name:"Ridge Hoodie",  where:"chest print",      art:ART.ridge,   photo:null }
 ];
-const PLAIN = { tee:"Essential Pima Tee", hoodie:"Essential Pima Hoodie" };
+const PLAIN = { tee:"Essential Tee", hoodie:"Essential Hoodie" };
 
+function picture(p, isB){
+  if (isB && p.photo) return `<img src="${p.photo}" alt="${p.name}, black ${p.kind} with neon graphic" loading="lazy">`;
+  return garment(p.kind, isB ? p.art() : "");
+}
+
+const isB = variant === "b";
 const grid = document.querySelector("[data-grid]");
 PRODUCTS.forEach(p => {
-  const isB = variant === "b";
   const name = isB ? p.name : `${PLAIN[p.kind]} · Black`;
   const card = document.createElement("article");
   card.className = "card";
-  card.innerHTML = `<div class="img">${garment(p.kind, isB ? p.art() : "")}</div>
-    <h3>${name}</h3>${isB ? `<span class="es">${p.es}</span>` : `<span class="es">100% pima cotton</span>`}
-    <span class="price">€${CONFIG.PRICE}</span>
+  card.innerHTML = `<div class="img">${picture(p, isB)}</div>
+    <div class="info"><h3>${name}</h3><div class="sub">${isB ? "Black pima · " + p.where : "Black pima · plain"}</div>
+    <div class="price">€${CONFIG.PRICE}</div></div>
     <button class="buy" type="button" data-buy="${p.id}" data-name="${name}">Buy €${CONFIG.PRICE}</button>`;
   grid.appendChild(card);
 });
-document.querySelector("[data-hero]").innerHTML =
-  garment("hoodie", variant === "b" ? PRODUCTS[5].art() : "");
+document.querySelector("[data-hero]").innerHTML = picture(PRODUCTS[0], isB);
 
 /* ===== Registro de eventos ===== */
 function track(type, data={}){
@@ -385,7 +386,7 @@ let currentProduct = null;
 grid.addEventListener("click", e => {
   const b = e.target.closest("[data-buy]"); if (!b) return;
   currentProduct = b.dataset.buy;
-  door.querySelector("[data-product-name]").textContent = b.dataset.name;
+  door.querySelector("[data-product-name]").textContent = "the " + b.dataset.name;
   track("buy_click", { product: currentProduct });
   form.reset(); form.querySelector(".send").disabled = true;
   door.querySelector("[data-form]").style.display = "";
