@@ -271,7 +271,7 @@ const CONFIG = {
   ENDPOINT: null,        // URL del backend de formularios. null = solo se guarda en este navegador (pruebas)
   META_PIXEL_ID: null,   // ID del píxel de Meta. Carga solo con consentimiento
   PRICE: 35,
-  VIEWER_360: true       // visor 360 en la variante B. OJO: A no lo tiene; apagar antes de medir el A/B limpio
+  VIEWER_360: true       // visor 360 en A (prenda lisa) y en B (con diseño): misma experiencia en las dos
 };
 
 /* ===== Variante A/B =====
@@ -400,8 +400,8 @@ PRODUCTS.forEach(p => {
   const name = isB ? p.name : `${PLAIN[p.kind]} · Black`;
   const card = document.createElement("article");
   card.className = "card";
-  const pic = (isB && CONFIG.VIEWER_360)
-    ? `<button class="img spin" type="button" data-spin="${p.id}" aria-label="Turn the ${p.name} around in 360°">${picture(p, isB)}<span class="badge360" aria-hidden="true">360°</span></button>`
+  const pic = CONFIG.VIEWER_360
+    ? `<button class="img spin" type="button" data-spin="${p.id}" data-name="${name}" aria-label="Turn the ${name} around in 360°">${picture(p, isB)}<span class="badge360" aria-hidden="true">360°</span></button>`
     : `<div class="img">${picture(p, isB)}</div>`;
   card.innerHTML = `${pic}
     <div class="info"><h3>${name}</h3><div class="sub">${isB ? "Black pima · " + p.where : "Black pima · plain"}</div>
@@ -435,7 +435,7 @@ const form = document.getElementById("doorForm");
 let currentProduct = null;
 grid.addEventListener("click", e => {
   const s = e.target.closest("[data-spin]");
-  if (s) return openViewer(PRODUCTS.find(p => p.id === s.dataset.spin));
+  if (s) return openViewer(PRODUCTS.find(p => p.id === s.dataset.spin), s.dataset.name);
   const b = e.target.closest("[data-buy]"); if (!b) return;
   openDoor(b.dataset.buy, b.dataset.name, "card");
 });
@@ -487,18 +487,20 @@ function animateTo(target, ms = 450){
   };
   anim = requestAnimationFrame(step);
 }
-function openViewer(p){
-  vProduct = p; lastFocus = document.activeElement;
-  viewer.querySelector("#viewerTitle").textContent = p.name;
+function openViewer(p, name){
+  vProduct = { id: p.id, name }; lastFocus = document.activeElement;
+  viewer.querySelector("#viewerTitle").textContent = name;
   const label = { front:"front", left:"left side", back:"back", right:"right side" };
-  stage.innerHTML = VIEWS.map(v => `<img src="img/360/${p.id}-${v}.webp" alt="${p.name}, ${label[v]} view" draggable="false">`).join("");
+  // A: la misma prenda lisa (fotos de Printful sin estampado). B: con el diseño.
+  const base = isB ? p.id : `plain-${p.kind}`;
+  stage.innerHTML = VIEWS.map(v => `<img src="img/360/${base}-${v}.webp" alt="${name}, ${label[v]} view" draggable="false">`).join("");
   pos = 0; renderSpin();
   viewer.classList.add("open");
   stage.focus();
   track("view_360", { product: p.id });
   // Una vuelta completa al abrir, para que se note que gira; se corta si el usuario la toca
   if (!reduceMotion) Promise.all([...stage.children].map(i => i.decode().catch(()=>{}))).then(() => {
-    if (vProduct === p && viewer.classList.contains("open") && !drag) animateTo(N, 3200);
+    if (vProduct && vProduct.id === p.id && viewer.classList.contains("open") && !drag) animateTo(N, 3200);
   });
 }
 function closeViewer(){
